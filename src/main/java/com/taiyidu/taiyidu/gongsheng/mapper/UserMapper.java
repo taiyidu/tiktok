@@ -11,4 +11,6 @@ public interface UserMapper {
     void updateUser(User user);
 
     User getById(Long id);
+
+    void insertUser(User target);
 }

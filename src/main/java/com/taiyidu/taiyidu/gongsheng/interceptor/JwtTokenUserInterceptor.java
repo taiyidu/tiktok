@@ -39,6 +39,12 @@ public class JwtTokenUserInterceptor implements HandlerInterceptor {
             return true;
         }
 
+        // 放行注册接口
+        String uri = request.getRequestURI();
+        if (uri.contains("/register")) {
+            return true;
+        }
+
         //1、从请求头中获取令牌
         String token = request.getHeader(jwtProperties.getAdminTokenName());
 

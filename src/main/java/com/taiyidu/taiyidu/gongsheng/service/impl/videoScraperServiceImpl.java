@@ -62,7 +62,13 @@ public class videoScraperServiceImpl implements videoScraperService {
         // 模拟用户从抖音复制的分享文案
         String shareText = headRequest.getUrl();
         // 1. 提取出干净的 URL
-        String targetUrl = SafeFileNameUtils.extractDouyinUrl(shareText);
+//        String targetUrl = SafeFileNameUtils.extractDouyinUrl(shareText);
+        /**
+         * 现在的三方的接口不需要纯净的http请求，所以现在这里有冗余
+         * 后面的api接口如果说需要将数据进行处理，然后再将这里的接口打开，并做一些修改以至于适应系统的变化
+         * 这里的作用还是有的，防止进行sql注入什么的
+         */
+        String targetUrl = shareText;
         if (targetUrl == null) {
             System.out.println("未在文案中找到有效的链接！");
             throw new BaseException("未在文案中找到有效的链接！");
@@ -75,8 +81,8 @@ public class videoScraperServiceImpl implements videoScraperService {
 
         // 构造json参数map
         Map<String, Object> reqBodyMap = new HashMap<>();
-        reqBodyMap.put("appId", this.appId);
-        reqBodyMap.put("appKey", this.apikey);
+        reqBodyMap.put("appId", appId);
+        reqBodyMap.put("appKey",apiKey );
         reqBodyMap.put("url", targetUrl);
 
         ObjectMapper objectMapper = new ObjectMapper();
@@ -92,9 +98,10 @@ public class videoScraperServiceImpl implements videoScraperService {
         GeneralResultVo generalResultVo = new GeneralResultVo();
         try{
             Response response = okHttpClient.newCall(request).execute();
+            String jsonResult = response.body().string();
+            log.info("接口返回的原始数据:{}" ,jsonResult);
             if (response.isSuccessful() && response.body() != null) {
-                String jsonResult = response.body().string();
-                log.info("接口返回的原始数据:{}" ,jsonResult);
+//                String jsonResult = response.body().string();
 //                获取作品类型判断
                 DouyinParseResponse douyinParseResponse = JSON.parseObject(jsonResult, new TypeReference<>() {});
                 DouyinParseData douyinParseData = douyinParseResponse.getData();
