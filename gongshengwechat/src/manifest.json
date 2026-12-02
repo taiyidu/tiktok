@@ -1,0 +1,24 @@
+{
+  "name": "视频提取",
+  "appid": "",
+  "description": "网络视频获取小程序",
+  "versionName": "1.0.0",
+  "versionCode": "100",
+  "transformPx": false,
+  "vueVersion": "3",
+  "mp-weixin": {
+    "appid": "wxa2f918d6a661da7d",
+    "lazyCodeLoading": "requiredComponents",
+    "setting": {
+      "urlCheck": false,
+      "es6": true,
+      "minified": true
+    },
+    "usingComponents": true
+  },
+  "h5": {
+    "router": {
+      "base": "./"
+    }
+  }
+}
